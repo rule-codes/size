@@ -3,13 +3,10 @@
 
 public struct Size<let N: Int, Scalar: Magnitude::Scalar> {
     public let dimensions: Vector<N, Magnitude<Scalar>>
-    public typealias Error = Magnitude<Scalar>.Error
 
     public init(dimensions: Vector<N, Magnitude<Scalar>>) {
         self.dimensions = dimensions
     }
-
-    public subscript(index: Int) -> Magnitude<Scalar> { dimensions[index] }
 }
 
 extension Size {
@@ -41,4 +38,10 @@ extension Vector where Scalar: Magnitude::Scalar {
     public init(_ size: Size<N, Scalar>) {
         self.init(size.dimensions.map({ $0.value }).components)
     }
+}
+
+extension Size {
+    public typealias Error = Magnitude<Scalar>.Error
+
+    public subscript(index: Int) -> Magnitude<Scalar> { dimensions[index] }
 }
