@@ -2,7 +2,7 @@ import Size
 import Testing
 
 @Suite
-struct `Size dimensions` {
+struct `Size Tests` {
     @Test
     func `One dimensional sizes have a length`() throws {
         let size = try Size(length: 5)
@@ -37,7 +37,7 @@ struct `Size dimensions` {
     @Test
     func `Any negative dimension is rejected with the magnitude error`() {
         for values in [Vector<2, Int>(x: -1, y: 2), Vector<2, Int>(x: 1, y: -2)] {
-            do {
+            do throws(Magnitude<Int>.Error) {
                 _ = try Size(validating: values)
                 Issue.record("Expected negative dimension rejection")
             } catch {
@@ -50,7 +50,7 @@ struct `Size dimensions` {
     @Test
     func `Nonfinite dimensions are rejected`() {
         for invalid in [Double.nan, .infinity, -.infinity] {
-            do {
+            do throws(Magnitude<Double>.Error) {
                 _ = try Size(width: 1.0, height: invalid, depth: 2.0)
                 Issue.record("Expected nonfinite dimension rejection")
             } catch {

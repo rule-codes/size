@@ -3,7 +3,7 @@ import Size
 import Testing
 
 @Suite
-struct `Size coding preserves validated dimensions` {
+struct `Coding Tests` {
     @Test
     func `Sizes reuse the vector representation and round trip`() throws {
         let size = try Size(width: 4, height: 3)
@@ -44,23 +44,24 @@ struct `Size coding preserves validated dimensions` {
         #expect(value == .zero)
         #expect(try JSONEncoder().encode(value) == Data("[]".utf8))
     }
-}
 
-private func encode<let N: Int, Value: Magnitude::Scalar & Encodable>(
-    _ value: Size<N, Value>
-) throws -> Data {
-    try JSONEncoder().encode(value)
-}
+    private static func encode<let N: Int, Value: Magnitude::Scalar & Encodable>(
+        _ value: Size<N, Value>
+    ) throws -> Data {
+        try JSONEncoder().encode(value)
+    }
 
-private func decode<let N: Int, Value: Magnitude::Scalar & Decodable>(
-    _ type: Size<N, Value>.Type,
-    from data: Data
-) throws -> Size<N, Value> {
-    try JSONDecoder().decode(type, from: data)
-}
+    private static func decode<let N: Int, Value: Magnitude::Scalar & Decodable>(
+        _ type: Size<N, Value>.Type,
+        from data: Data
+    ) throws -> Size<N, Value> {
+        try JSONDecoder().decode(type, from: data)
+    }
 
-@Test func `Size coding requires only the requested direction`() throws {
-    let value = try Size(width: 4, height: 3)
-    let data = try encode(value)
-    #expect(try decode(Size<2, Int>.self, from: data) == value)
+    @Test
+    func `Size coding requires only the requested direction`() throws {
+        let value = try Size(width: 4, height: 3)
+        let data = try Self.encode(value)
+        #expect(try Self.decode(Size<2, Int>.self, from: data) == value)
+    }
 }
