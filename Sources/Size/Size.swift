@@ -1,7 +1,7 @@
 @_exported public import Magnitude
 @_exported public import Vector
 
-public struct Size<let N: Int, Scalar: Magnitude::Scalar> {
+public struct Size<let N: Int, Scalar: Magnitude.Scalar> {
     public let dimensions: Vector<N, Magnitude<Scalar>>
     public typealias Error = Magnitude<Scalar>.Error
 
@@ -9,7 +9,7 @@ public struct Size<let N: Int, Scalar: Magnitude::Scalar> {
         self.dimensions = dimensions
     }
 
-    public subscript(index: Int) -> Magnitude<Scalar> { dimensions[index] }
+    public subscript(index: Int) -> Magnitude<Scalar> { dimensions[Ordinal(UInt(index))] }
 }
 
 extension Size {
@@ -26,7 +26,7 @@ extension Size: Sendable where Scalar: Sendable {}
 extension Size {
     public init(validating values: Vector<N, Scalar>) throws(Error) {
         let dimensions: InlineArray<N, Magnitude<Scalar>> = try InlineArray {
-            (index: Int) throws(Error) in try Magnitude(validating: values[index])
+            (index: Int) throws(Error) in try Magnitude(validating: values[Ordinal(UInt(index))])
         }
         self.init(dimensions: Vector(dimensions))
     }
@@ -36,7 +36,7 @@ extension Size {
     }
 }
 
-extension Vector where Scalar: Magnitude::Scalar {
+extension Vector where Scalar: Magnitude.Scalar {
 
     public init(_ size: Size<N, Scalar>) {
         self.init(size.dimensions.map({ $0.value }).components)

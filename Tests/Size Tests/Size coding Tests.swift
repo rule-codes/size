@@ -46,13 +46,13 @@ struct `Size coding preserves validated dimensions` {
     }
 }
 
-private func encode<let N: Int, Value: Magnitude::Scalar & Encodable>(
+private func encode<let N: Int, Value: Magnitude.Scalar & Encodable>(
     _ value: Size<N, Value>
 ) throws -> Data {
     try JSONEncoder().encode(value)
 }
 
-private func decode<let N: Int, Value: Magnitude::Scalar & Decodable>(
+private func decode<let N: Int, Value: Magnitude.Scalar & Decodable>(
     _ type: Size<N, Value>.Type,
     from data: Data
 ) throws -> Size<N, Value> {
