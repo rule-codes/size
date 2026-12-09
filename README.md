@@ -1,6 +1,6 @@
 # size
 
-Use this package when you need the extent of something along N axes and every extent must be a nonnegative, finite amount: the width and height of an image, the dimensions of a box. Start from `Size<N, Scalar>`. If an offset can be negative, use swift-displacement instead. If you need the extent placed at a position, use swift-orthotope, which is built on this package.
+Use this package when you need the extent of something along N axes and every extent must be a nonnegative, finite amount: the width and height of an image, the dimensions of a box. Start from `Size<N, Scalar>`. If an offset can be negative, use displacement instead. If you need the extent placed at a position, use orthotope, which is built on this package.
 
 ## Laws
 
