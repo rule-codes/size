@@ -106,8 +106,3 @@ extension Size where N == 3 {
     public var height: Magnitude<Scalar> { dimensions[1] }
     public var depth: Magnitude<Scalar> { dimensions[2] }
 }
-
-extension Size {
-    @available(*, deprecated, renamed: "Magnitude.Error")
-    public typealias Error = Magnitude<Scalar>.Error
-}
