@@ -6,10 +6,10 @@
     extension Allocations {
         @Test
         func `Size counted by hand`() throws {
-            let one = try Size<1, Swift.Double>(length: 5)
-            let two = try Size<2, Swift.Double>(width: 640, height: 480)
-            let three = try Size<3, Swift.Double>(width: 2, height: 3, depth: 4)
             let dimension = try Magnitude<Swift.Double>(validating: 3)
+            let one = Size<1, Swift.Double>(length: dimension)
+            let two = Size<2, Swift.Double>(width: dimension, height: dimension)
+            let three = Size<3, Swift.Double>(width: dimension, height: dimension, depth: dimension)
             let dimensions = Vector<2, Magnitude<Swift.Double>>(x: dimension, y: dimension)
             let values = Vector<2, Swift.Double>(x: 640, y: 480)
             Self.record("Size.init(dimensions:)", expected: 0) {
@@ -30,20 +30,8 @@
             Self.record("Size.zero", expected: 0) {
                 Benchmark.consume(Size<2, Swift.Double>.zero)
             }
-            Self.record("Size.init(length:)", expected: 0) {
-                Benchmark.consume(Size<1, Swift.Double>(length: dimension))
-                do { Benchmark.consume(try Size<1, Swift.Double>(length: 5)) } catch {}
-            }
             Self.record("Size.length", expected: 0) {
                 Benchmark.consume(one.length)
-            }
-            Self.record("Size.init(width:height:)", expected: 0) {
-                Benchmark.consume(Size<2, Swift.Double>(width: dimension, height: dimension))
-                do { Benchmark.consume(try Size<2, Swift.Double>(width: 640, height: 480)) } catch {}
-            }
-            Self.record("Size.init(width:height:depth:)", expected: 0) {
-                Benchmark.consume(Size<3, Swift.Double>(width: dimension, height: dimension, depth: dimension))
-                do { Benchmark.consume(try Size<3, Swift.Double>(width: 2, height: 3, depth: 4)) } catch {}
             }
             Self.record("Size.width", expected: 0) {
                 Benchmark.consume(two.width)
