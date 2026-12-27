@@ -8,7 +8,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/vector", branch: "main"),
         .package(url: "https://github.com/rule-codes/magnitude", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/finite", branch: "main"),
     ],
     targets: [
         .target(
@@ -16,7 +16,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Vector", package: "vector"),
                 .product(name: "Magnitude", package: "magnitude"),
-                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Finite", package: "finite"),
             ]
         ),
         .testTarget(name: "Size Tests", dependencies: [.target(name: "Size")]),

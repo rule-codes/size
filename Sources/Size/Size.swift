@@ -1,5 +1,5 @@
+public import Finite
 public import Magnitude
-public import Ordinal
 public import Vector
 
 public struct Size<let N: Int, Scalar: Magnitude.Scalar> {
@@ -38,11 +38,11 @@ extension Size {
 }
 
 extension Size {
+    @inlinable
     public init(validating values: Vector<N, Scalar>) throws(Magnitude<Scalar>.Error) {
-        let dimensions: InlineArray<N, Magnitude<Scalar>> = try InlineArray {
-            (index: Int) throws(Magnitude<Scalar>.Error) in try Magnitude(validating: values.components[index])
-        }
-        self.init(dimensions: Vector(dimensions))
+        self.init(
+            dimensions: try values.map { value throws(Magnitude<Scalar>.Error) in try Magnitude(validating: value) }
+        )
     }
 
     public init(repeating dimension: Magnitude<Scalar>) {
@@ -58,7 +58,8 @@ extension Vector where Scalar: Magnitude.Scalar {
 }
 
 extension Size {
-    public subscript(index: Ordinal) -> Magnitude<Scalar> { dimensions.components[index] }
+    @inlinable
+    public subscript(index: Finite.Ordinal<N>) -> Magnitude<Scalar> { dimensions[index] }
 }
 
 extension Size where N == 1 {

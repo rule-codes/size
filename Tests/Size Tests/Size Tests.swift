@@ -74,6 +74,12 @@ struct `Size Tests` {
     }
 
     @Test
+    func `Every position inside a size selects its own dimension`() throws {
+        let size = try Size(validating: Vector<4, Int>([1, 2, 3, 4]))
+        #expect(Finite.Ordinal<4>.allCases.map { size[$0].value } == [1, 2, 3, 4])
+    }
+
+    @Test
     func `Zero dimensional sizes do not access a first component`() throws {
         let size = try Size(validating: Vector<0, Int>(repeating: -1))
         #expect(size == Size<0, Int>.zero)
